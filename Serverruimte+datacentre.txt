@@ -1,0 +1,128 @@
+Serverruimte/datacentre
+
+1. WHOIS Informatie Verzamelen
+Basis WHOIS lookup
+bash
+whois example.com
+
+Uitgebreide WHOIS met meer details
+bash
+whois -H example.com
+
+2. DNS Enumeratie
+Basis DNS informatie
+bash
+dig example.com
+
+Specifieke record types opvragen
+bash
+dig example.com A
+dig example.com MX
+dig example.com NS
+dig example.com TXT
+
+Zone transfer poging (als deze toegestaan is)
+bash
+dig axfr @ns1.example.com example.com
+
+Reverse DNS lookup
+bash
+dig -x 93.184.216.34
+
+3. Subdomein Enumeratie
+Met Amass (krachtige tool voor attack surface mapping)
+bash
+amass enum -d example.com
+
+Uitgebreide Amass scan
+bash
+amass enum -active -brute -d example.com
+
+Met Sublist3r
+bash
+sublist3r -d example.com
+
+4. E-mail Adres Verzameling
+Met theHarvester
+bash
+theharvester -d example.com -b all
+
+Specifieke bronnen targeten
+bash
+theharvester -d example.com -b google,bing,linkedin
+
+5. Web Directory Scanning
+Met dirb (snelle directory bruteforcing)
+bash
+dirb https://example.com
+
+Met gobuster
+bash
+gobuster dir -u https://example.com -w /usr/share/wordlists/dirb/common.txt
+
+Met ffuf
+bash
+ffuf -u https://example.com/FUZZ -w /usr/share/wordlists/dirb/common.txt
+
+6. Web Application Fingerprinting
+Met whatweb
+bash
+whatweb https://example.com
+
+Met wappalyzer via command line
+bash
+wafw00f https://example.com
+
+7. Netwerk Service Scanning
+Basis poortscan van het domein
+bash
+nmap example.com
+
+Service versie detectie
+bash
+nmap -sV example.com
+
+OS detectie
+bash
+nmap -O example.com
+
+Uitgebreide scan
+bash
+nmap -A example.com
+
+8. SSL/TLS Informatie
+SSL scan met sslscan
+bash
+sslscan example.com:443
+
+Met testssl.sh
+bash
+testssl.sh https://example.com
+
+9. Google Dorking Automatiseren
+Met webscarab (GUI tool)
+bash
+webscarab
+
+10. Firewall Detectie
+Met wafw00f
+bash
+wafw00f https://example.com
+
+11. Geavanceerde Reconnaissance
+Met recon-ng (framework voor reconnaissance)
+bash
+recon-ng
+
+Met fierce (DNS reconnaissance)
+bash
+fierce --domain example.com
+
+12. Resultaten Opslaan
+Nmap output in meerdere formaten
+bash
+nmap -oA example_scan example.com
+
+Amass output
+bash
+amass enum -o example.txt -d example.com

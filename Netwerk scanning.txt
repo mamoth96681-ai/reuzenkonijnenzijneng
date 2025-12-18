@@ -1,0 +1,102 @@
+Netwerk scanning
+
+1. Host Discovery met Nmap
+Standaard ping scan (bepaalt welke hosts actief zijn)
+bash
+nmap -sn 192.168.1.0/24
+
+Standaard TCP scan op top 1000 poorten
+bash
+nmap 192.168.1.0/24
+
+Aggressieve scan met OS detectie, version detection en traceroute
+bash
+nmap -A 192.168.1.1
+
+Scan specifieke poorten
+bash
+nmap -p 22,80,443,3389 192.168.1.0/24
+
+Scan alle poorten (1-65535)
+bash
+nmap -p- 192.168.1.1
+
+Stealth scan (half-open SYN scan)
+bash
+nmap -sS 192.168.1.0/24
+
+2. Service Detection en Version Scanning
+Detecteer services en hun versies
+bash
+nmap -sV 192.168.1.0/24
+
+Combinatie van versie scanning met OS detection
+bash
+nmap -sV -O 192.168.1.0/24
+
+3. Uitgebreide Scanning met Scripts
+Gebruik standaard NSE scripts voor kwetsbaarheden
+bash
+nmap --script=default 192.168.1.0/24
+
+Specifieke script categories
+bash
+nmap --script=vuln 192.168.1.0/24
+
+HTTP specifieke scripts
+bash
+nmap --script=http-* 192.168.1.0/24
+
+4. ARP Scanning voor Lokale Netwerken
+Snelle ARP scan (alleen voor lokale netwerken)
+bash
+arp-scan 192.168.1.0/24
+
+5. Netcat voor Poort Scanning
+Scan een enkele poort
+bash
+nc -zv 192.168.1.1 80
+
+Scan meerdere poorten
+bash
+nc -zv 192.168.1.1 20-80
+
+6. UDP Scanning met Nmap
+UDP scan (trager dan TCP)
+bash
+nmap -sU 192.168.1.0/24
+
+Scan specifieke UDP poorten
+bash
+nmap -sU -p 53,161,162 192.168.1.0/24
+
+7. Sla Resultaten Op
+Opslaan in meerdere formaten
+bash
+nmap -sV -A -oA scan_results 192.168.1.0/24
+
+Opslaan als XML voor verdere analyse
+bash
+nmap -oX scan.xml 192.168.1.0/24
+
+8. Tijdoptimalisatie
+Snellere scan (geen poort scan, alleen host discovery)
+bash
+nmap -sn --max-rtt-timeout 100ms 192.168.1.0/24
+
+Parallelle scanning verhogen
+bash
+nmap --min-parallelism 100 192.168.1.0/24
+
+Belangrijke Tips:
+Rechten: Sommige scans vereisen root rechten:
+bash
+sudo nmap -sS 192.168.1.0/24
+
+Firewall Omzeiling: Voor omgevingen met firewalls:
+bash
+nmap -f -D RND:10 192.168.1.1
+
+Timing Opties (T0-T5, waar T5 het snelst is):
+bash
+nmap -T4 192.168.1.0/24

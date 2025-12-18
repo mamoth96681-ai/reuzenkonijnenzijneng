@@ -1,0 +1,68 @@
+Tools
+
+Netwerk Scanning & Discovery
+
+nmap - Network discovery and security auditing
+netcat (nc) - TCP/IP swiss army knife
+wireshark - Network protocol analyzer
+tcpdump - Command-line packet analyzer
+arp-scan - ARP scanning tool
+
+Web Application Testing
+
+burpsuite - Web application security testing platform
+sqlmap - Automatic SQL injection and database takeover tool
+nikto - Web server scanner
+dirb - Web content scanner
+gobuster - Directory/file busting tool
+wget - Non-interactive network downloader
+curl - Command line tool for transferring data
+
+Exploitation Frameworks
+
+metasploit-framework - Penetration testing framework
+searchsploit - Exploit database search tool
+Password Testing
+hydra - Network login cracker
+john (John the Ripper) - Password cracker
+hashcat - Advanced password recovery tool
+medusa - Parallel network login auditor
+
+Wireless Testing
+
+aircrack-ng - WiFi security auditing suite
+reaver - Brute force attack against WPS
+kismet - Wireless network detector
+Information Gathering
+theharvester - E-mail, subdomain and people names harvester
+dnsrecon - DNS enumeration tool
+whois - Client for the whois directory service
+dnsenum - Multithreaded perl script to enumerate DNS information
+
+Forensics
+
+volatility - Advanced memory forensics framework
+autopsy - Digital forensics platform
+binwalk - Firmware analysis tool
+Reverse Engineering
+gdb - GNU Debugger
+radare2 - Reverse engineering framework
+ghidra - Software reverse engineering suite
+Sniffing & Spoofing
+ettercap - Comprehensive suite for man-in-the-middle attacks
+dsniff - Collection of tools for network auditing and penetration testing
+arpspoof - Tool for ARP spoofing
+
+Vulnerability Analysis
+
+nessus - Vulnerability scanner (may need separate installation)
+openvas - Open-source vulnerability scanner
+nuclei - Fast and customizable vulnerability scanner
+Stress Testing
+hping3 - Network tool for crafting and sending IP packets
+scapy - Python-based interactive packet manipulation program
+
+Post-Exploitation
+
+mimikatz - Credential extraction tool (may need separate installation)
+powersploit - PowerShell exploit framework
